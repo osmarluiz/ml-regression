@@ -1,0 +1,23 @@
+# Extra Trees hyperparameters
+n_estimators:
+  - 100
+  - 200
+  - 500
+max_depth:
+  - 5
+  - 10
+  - 15
+  - 20
+  - null
+min_samples_split:
+  - 2
+  - 5
+  - 10
+min_samples_leaf:
+  - 1
+  - 2
+  - 4
+max_features:
+  - sqrt
+  - log2
+  - 0.5

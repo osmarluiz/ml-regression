@@ -1,0 +1,17 @@
+# Bayesian Ridge hyperparameters
+alpha_1:
+  - 1.0e-6
+  - 1.0e-5
+  - 1.0e-4
+alpha_2:
+  - 1.0e-6
+  - 1.0e-5
+  - 1.0e-4
+lambda_1:
+  - 1.0e-6
+  - 1.0e-5
+  - 1.0e-4
+lambda_2:
+  - 1.0e-6
+  - 1.0e-5
+  - 1.0e-4

@@ -1,0 +1,18 @@
+# K-Nearest Neighbors hyperparameters
+n_neighbors:
+  - 3
+  - 5
+  - 7
+  - 10
+  - 15
+  - 20
+weights:
+  - uniform
+  - distance
+metric:
+  - euclidean
+  - manhattan
+  - minkowski
+p:
+  - 1
+  - 2

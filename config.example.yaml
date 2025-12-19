@@ -1,0 +1,67 @@
+# =============================================================================
+# ML-REGRESSION FRAMEWORK - CONFIGURATION FILE
+# =============================================================================
+# Copy this file to 'config.yaml' and customize for your project.
+# =============================================================================
+
+# === REQUIRED CONFIGURATION ===
+
+# Name of the target column in your dataset (the variable you want to predict)
+target_column: "target"
+
+# Datasets to use in the analysis
+# Format: name -> path and expected number of samples
+datasets:
+  main:
+    path: "data/my_data.xlsx"
+    expected_samples: 500
+  # You can add multiple datasets:
+  # extended:
+  #   path: "data/extended_data.csv"
+  #   expected_samples: 1000
+
+# === OPTIONAL FEATURES ===
+
+# Coordinates for spatial residual analysis
+# Set enabled: true if your data has geographic coordinates
+coordinates:
+  enabled: false
+  columns: ["lat", "long"]
+
+# Categories for grouped analysis (e.g., biomes, regions, classes)
+# Set enabled: true if you want boxplots and statistics by category
+categories:
+  enabled: false
+  column: "category"              # Column name containing category labels
+  labels: []                      # Optional: ["Class A", "Class B", "Class C"]
+                                  # If empty, labels are auto-detected from data
+
+# Spatial prediction with rasters
+# Set enabled: true for geospatial raster predictions
+spatial:
+  enabled: false
+  raster_dir: "data/raster"
+  tile_size: 1024
+  band_names: {}                  # Optional: mapping of band names to readable labels
+                                  # Example:
+                                  # band_names:
+                                  #   bio1: "Mean Annual Temperature"
+                                  #   bio12: "Annual Precipitation"
+
+# === MACHINE LEARNING SETTINGS ===
+
+random_state: 42
+
+cross_validation:
+  n_outer_folds: 5                # Number of outer CV folds
+  n_inner_folds: 4                # Number of inner CV folds for hyperparameter tuning
+  bin_count: 5                    # Number of quantile bins for stratification
+  scoring: "neg_mean_absolute_error"  # Scoring metric for CV
+  n_jobs: -1                      # Number of parallel jobs (-1 = all cores)
+
+feature_selection:
+  vif_threshold: 10.0             # Variance Inflation Factor threshold for multicollinearity
+
+# === OUTPUT SETTINGS ===
+
+results_dir: "results"            # Directory for output files
