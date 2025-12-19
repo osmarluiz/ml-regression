@@ -118,6 +118,20 @@ ml-regression/
 └── notebooks/              # Analysis notebooks
 ```
 
+## Analysis Notebooks
+
+The framework includes a complete set of Jupyter notebooks for analysis:
+
+| Notebook | Description |
+|----------|-------------|
+| `1_data_preparation.ipynb` | Load data, explore statistics, create CV folds |
+| `2_feature_selection.ipynb` | Compare 6 feature selection methods |
+| `3_benchmark.ipynb` | Run nested CV and compare models |
+| `4_residuals.ipynb` | Analyze prediction residuals |
+| `5_predictions.ipynb` | Generate spatial predictions (optional) |
+| `6_pdp.ipynb` | Partial dependence plots for interpretation |
+| `7_boxplots.ipynb` | Category-based analysis (optional) |
+
 ## Available Models
 
 | Model | Aliases |
@@ -278,6 +292,15 @@ plot_residuals(residuals, save_path="results/residuals.png")
 pdp_results = compute_pdp_summary(model, X, features)
 plot_pdp_summary(pdp_results, save_path="results/pdp.png")
 ```
+
+## Contributors
+
+- **Osmar Luiz Ferreira de Carvalho**
+- **Osmar Abílio de Carvalho Junior**
+
+## Acknowledgments
+
+This work was supported by the **Fundação de Apoio à Pesquisa do Distrito Federal (FAPDF)**.
 
 ## License
 
